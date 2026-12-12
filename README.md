@@ -1,8 +1,12 @@
-# deeplearning_demo
+# AILab
 
-[![quality](https://github.com/frankwang98/deeplearning_demo/actions/workflows/quality.yml/badge.svg)](https://github.com/frankwang98/deeplearning_demo/actions/workflows/quality.yml)
+**AI Engineering Laboratory · 人工智能工程实验室**
 
-一个从“训练第一个模型”走到“在 C++ / ROS 中部署模型”的 AI 实践仓库。这里保留了作者过去在本地真实测试过的 PyTorch、MNN、NCNN 和 TensorRT 案例，并补上适合初学者的路线、统一命令行、现代 CMake 和自动检查。
+[![quality](https://github.com/frankwang98/AILab/actions/workflows/quality.yml/badge.svg)](https://github.com/frankwang98/AILab/actions/workflows/quality.yml)
+
+AILab 是面向人工智能工程的实践项目，覆盖模型训练、视觉感知、C++ 推理部署和端到端驾驶闭环验证。以可运行、可复现、可测试的实验为核心，与 [ROS2Drive](https://github.com/frankwang98/ROS2Drive) 的机器人系统工程方向互补。
+
+当前重点是 PyTorch、MNN、NCNN、TensorRT 和 ROS 工程集成；ONNX Runtime、LLM/Agent 与可视化 Studio 属于后续规划，尚未实现。
 
 > 理论知识地图见 [awesome_hub](https://github.com/frankwang98/awesome_hub)。本仓库对应其中“感知 → 部署”的动手实验；两者可以配合学习。
 
@@ -27,7 +31,7 @@
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate             # Windows: .venv\Scripts\activate
-python -m pip install -r tutorials/01-first-model/requirements.txt \
+python -m pip install -r tutorials/requirements.txt \
   --index-url https://download.pytorch.org/whl/cpu
 python tutorials/01-first-model/train.py
 ```
@@ -69,8 +73,22 @@ cmake --build build-ncnn -j
 
 ## 仓库结构
 
+```text
+AILab/
+├── tutorials/          # CPU 入门实验
+├── pytorch_example/    # 模型训练与视觉案例
+├── projects/           # 端到端驾驶闭环实验
+├── mnn_example/        # MNN C++ 推理
+├── ncnn_example/       # NCNN C++ 推理
+├── tensorrt_example/   # GPU 推理与 ROS 部署
+├── common/             # 公共组件
+├── cmake/              # 构建辅助
+├── tests/              # 回归测试
+└── docs/               # 学习与部署文档
+```
+
 - `tutorials/`：为初学者新增的、可独立运行的小实验；前两课都只需要 CPU。
-- `projects/end_to_end_driving/`：从状态到控制开始的端到端驾驶项目。
+- `projects/end_to_end_driving/`：状态到控制、图像到控制、图像到轨迹点及外部数据契约。
 - `pytorch_example/`：作者历史训练示例，以及 YOLOP / YOLOv5 等完整项目。
 - `mnn_example/`、`ncnn_example/`：轻量 C++ 端侧推理。
 - `tensorrt_example/`：TensorRT、BEV、PointPillars 和 ROS 部署案例。
@@ -78,7 +96,13 @@ cmake --build build-ncnn -j
 
 ## 验证范围
 
-原有示例来自作者过去的本地真实测试，旧说明保存在各模块的 `README.legacy.md`。本次维护实际验证了两节 CPU 入门课、端到端策略的训练与闭环评测、公共回归测试，以及 MNN 2.9.3 的完整编译与生命周期测试；深层目录包含若干上游项目，各自依赖、模型和硬件不同，需按对应目录说明运行。CI 负责重复检查代码格式、公共 C++ 测试、入门训练和端到端闭环指标，不会把缺少模型权重或 GPU 的项目标为已验证。
+原有示例来自作者过去的本地真实测试，旧说明保存在各模块的 `README.legacy.md`。此前维护记录显示已验证两节 CPU 入门课、端到端策略的训练与闭环评测、公共回归测试，以及 MNN 2.9.3 的完整编译与生命周期测试；深层目录包含若干上游项目，各自依赖、模型和硬件不同，需按对应目录说明运行。CI 负责重复检查代码格式、公共 C++ 测试、入门训练和端到端闭环指标，不会把缺少模型权重或 GPU 的项目标为已验证。
+
+## 发展路线
+
+- 优先统一实验入口、依赖说明和测试规范，保持现有案例可用。
+- 按需增加 ONNX Runtime 等推理后端，避免重复封装。
+- 后续探索 LLM 推理、工具调用与 Agent，以及无需额外服务器的实验可视化。
 
 ## 参与维护
 
