@@ -6,9 +6,18 @@
 
 AILab 是面向人工智能工程的实践项目，覆盖模型训练、视觉感知、C++ 推理部署和端到端驾驶闭环验证。以可运行、可复现、可测试的实验为核心，与 [ROS2Drive](https://github.com/frankwang98/ROS2Drive) 的机器人系统工程方向互补。
 
-当前重点是 PyTorch、MNN、NCNN、TensorRT 和 ROS 工程集成；ONNX Runtime、LLM/Agent 与可视化 Studio 属于后续规划，尚未实现。
+当前重点是 PyTorch、MNN、NCNN、TensorRT 和 ROS 工程集成；ONNX Runtime 与可视化 Studio 属于后续规划；LLM/Agent 已建立知识地图和实验路线，尚未实现运行时代码。
 
 > 理论知识地图见 [awesome_hub](https://github.com/frankwang98/awesome_hub)。本仓库对应其中“感知 → 部署”的动手实验；两者可以配合学习。
+
+## 技术方向
+
+| 方向 | 实践入口 |
+| --- | --- |
+| Learning | [入门教程](tutorials/) · [PyTorch](pytorch_example/) |
+| Perception | [视觉与端到端驾驶](projects/end_to_end_driving/) |
+| Inference | [C++ 推理部署](docs/cpp-inference.md) |
+| Agents | [知识地图与实验路线](agents/README.md) · [工程指南](docs/agent-engineering.md)（规划阶段） |
 
 ## 从哪里开始
 
@@ -75,6 +84,7 @@ cmake --build build-ncnn -j
 
 ```text
 AILab/
+├── agents/             # Agent 知识地图与实验规划
 ├── tutorials/          # CPU 入门实验
 ├── pytorch_example/    # 模型训练与视觉案例
 ├── projects/           # 端到端驾驶闭环实验
@@ -102,7 +112,7 @@ AILab/
 
 - 优先统一实验入口、依赖说明和测试规范，保持现有案例可用。
 - 按需增加 ONNX Runtime 等推理后端，避免重复封装。
-- 后续探索 LLM 推理、工具调用与 Agent，以及无需额外服务器的实验可视化。
+- 按 [Agent 实验路线](agents/README.md) 逐步实现最小执行循环、MCP 和工具调用；探索无需额外服务器的实验可视化。
 
 ## 参与维护
 
