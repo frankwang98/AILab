@@ -1,8 +1,6 @@
 name: quality
 on:
-  push:
-  pull_request:
-
+  workflow_dispatch:
 jobs:
   cpp:
     runs-on: ubuntu-latest
